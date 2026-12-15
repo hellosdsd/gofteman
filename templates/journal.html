@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}{{ journal.name_journal }} - شماره {{ journal.number_journal }}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/reader.css', v='gofteman-ui-20261214-6') }}">{% endblock %}
+{% block content %}
+<section class="reader-page container" data-reader data-selected="{{ selected_text_id or '' }}">
+    <header class="reader-top">
+        <a class="reader-back" href="{{ url_for('mahname_page') }}"><span aria-hidden="true">→</span> بازگشت به آرشیو</a>
+        <div class="reader-title-group"><span class="reader-issue">شماره {{ journal.number_journal }}</span><h1>{{ journal.name_journal }}</h1><p>{{ journal.texts|length }} نوشته در این شماره</p></div>
+    </header>
+    {% if journal.texts %}
+    <div class="reader-layout">
+        <aside class="reader-index" aria-label="فهرست نوشته‌های این شماره">
+            <details class="index-details" open data-index-details>
+                <summary><span class="index-summary-title">فهرست نوشته‌ها</span><span class="index-count">{{ journal.texts|length }}</span><span class="index-chevron" aria-hidden="true">⌄</span></summary>
+                <ol class="index-list">
+                    {% for text_item in journal.texts %}
+                    <li><button class="index-item {% if text_item.id == selected_text_id %}is-active{% endif %}" type="button" data-article-select="{{ text_item.id }}" aria-controls="article-{{ text_item.id }}" aria-pressed="{{ 'true' if text_item.id == selected_text_id else 'false' }}">
+                        <span class="index-item-top"><span class="index-number">{{ loop.index }}</span><strong>{{ text_item.subject_text or 'بدون عنوان' }}</strong></span>
+                        {% if text_item.sub_subject_text %}<span class="index-subtitle">{{ text_item.sub_subject_text }}</span>{% endif %}
+                        {% if text_item.writer_text %}<span class="index-author">نویسنده: {{ text_item.writer_text }}</span>{% endif %}
+                        {% if text_item.main_text %}<span class="index-excerpt">{{ text_item.main_text|striptags|truncate(150, true, '…') }}</span>{% endif %}
+                    </button></li>
+                    {% endfor %}
+                </ol>
+            </details>
+        </aside>
+        <div class="reader-content" aria-live="polite">
+            <div class="reader-content-top"><span class="content-label">متن منتخب</span><span class="content-position" data-content-position></span></div>
+            {% for text_item in journal.texts %}
+            <article class="reader-article" id="article-{{ text_item.id }}" data-article-panel="{{ text_item.id }}" {% if text_item.id != selected_text_id %}hidden{% endif %} tabindex="-1">
+                <header class="article-heading"><span class="article-kicker">نوشتهٔ {{ loop.index }}</span><h2>{{ text_item.subject_text or 'بدون عنوان' }}</h2>
+                    {% if text_item.sub_subject_text %}<p class="article-subtitle">{{ text_item.sub_subject_text }}</p>{% endif %}
+                    {% if text_item.writer_text %}<p class="article-author">نویسنده: {{ text_item.writer_text }}</p>{% endif %}
+                </header>
+                <div class="article-body">{{ text_item.main_text or 'متنی برای این نوشته ثبت نشده است.' }}</div>
+                <nav class="article-switcher" aria-label="جابجایی میان نوشته‌ها">
+                    {% if not loop.first %}<button type="button" data-reader-prev data-target="{{ journal.texts[loop.index0 - 1].id }}"><span aria-hidden="true">→</span> نوشتهٔ قبلی</button>{% else %}<span></span>{% endif %}
+                    <a href="{{ url_for('mahname_page') }}">آرشیو شماره‌ها</a>
+                    {% if not loop.last %}<button type="button" data-reader-next data-target="{{ journal.texts[loop.index0 + 1].id }}">نوشتهٔ بعدی <span aria-hidden="true">←</span></button>{% else %}<span></span>{% endif %}
+                </nav>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+    {% else %}
+    <div class="reader-empty"><span aria-hidden="true">✳</span><h2>هنوز نوشته‌ای برای این شماره ثبت نشده است</h2><p>به آرشیو برگردید تا شماره‌های دیگر را ببینید.</p><a href="{{ url_for('mahname_page') }}">بازگشت به آرشیو <b aria-hidden="true">←</b></a></div>
+    {% endif %}
+</section>
+{% endblock %}
+{% block extra_js %}<script src="{{ url_for('static', filename='js/reader.js', v='gofteman-ui-20261214-6') }}" defer></script>{% endblock %}

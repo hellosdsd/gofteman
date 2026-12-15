@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متن‌های نشریه</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+    <main class="admin-page">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <ul class="flash-messages">
+                    {% for message in messages %}<li>{{ message }}</li>{% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+        <h1>متن‌ها</h1>
+        <ul class="admin-list">
+            {% for text in texts %}
+                <li class="admin-item">
+                    <h2>{{ text.subject_text }}</h2>
+                    {% if text.sub_subject_text %}<p><strong>زیرعنوان:</strong> {{ text.sub_subject_text }}</p>{% endif %}
+                    {% if text.writer_text %}<p><strong>نویسنده:</strong> {{ text.writer_text }}</p>{% endif %}
+                    {% if text.main_text %}<p>{{ text.main_text }}</p>{% endif %}
+                    <div class="admin-actions">
+                        <a href="{{ url_for('admin_eddit_text', id=text.id) }}">تغییر متن</a>
+                        <form class="inline-form" method="post" action="{{ url_for('admin_delete_text', id=text.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit">حذف این متن</button></form>
+                    </div>
+                </li>
+            {% else %}
+                <li class="admin-item">هنوز متنی برای این نشریه ثبت نشده است.</li>
+            {% endfor %}
+        </ul>
+
+        <a class="admin-primary" href="{{ url_for('add_text', id=id) }}">اضافه کردن متن جدید</a>
+    </main>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if text %}تغییر متن{% else %}اضافه کردن متن{% endif %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+    <main class="admin-page">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <ul class="flash-messages">
+                    {% for message in messages %}<li>{{ message }}</li>{% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+        {% if text %}
+            <h1>تغییر متن</h1>
+            <form method="post" action="{{ address_send }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <label for="text-subject">موضوع
+                    <input id="text-subject" type="text" name="subject_text" value="{{ text.subject_text }}" required>
+                </label>
+                <label for="text-sub-subject">زیرعنوان (اختیاری)
+                    <input id="text-sub-subject" type="text" name="sub_subject_text" value="{{ text.sub_subject_text or '' }}">
+                </label>
+                <label for="text-writer">نویسنده
+                    <input id="text-writer" type="text" name="writer_text" value="{{ text.writer_text }}" required>
+                </label>
+                <label for="main-text">متن
+                    <textarea id="main-text" name="main_text" required>{{ text.main_text }}</textarea>
+                </label>
+                <input type="submit" value="تغییر کردن">
+            </form>
+        {% else %}
+            <h1>بارگذاری متن جدید</h1>
+            <form method="post" action="{{ address_send }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <label for="text-subject">موضوع
+                    <input id="text-subject" type="text" name="subject_text" placeholder="موضوع" required>
+                </label>
+                <label for="text-sub-subject">زیرعنوان (اختیاری)
+                    <input id="text-sub-subject" type="text" name="sub_subject_text" placeholder="زیرعنوان">
+                </label>
+                <label for="text-writer">نویسنده
+                    <input id="text-writer" type="text" name="writer_text" placeholder="نویسنده" required>
+                </label>
+                <label for="main-text">متن
+                    <textarea id="main-text" name="main_text" placeholder="متن" required></textarea>
+                </label>
+                <input type="submit" value="اضافه کردن">
+            </form>
+        {% endif %}
+    </main>
+</body>
+</html>

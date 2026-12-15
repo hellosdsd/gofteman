@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}آرشیو ماهنامه‌ها - انجمن اسلامی{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/archive-refresh.css', v='gofteman-ui-20261214-6') }}">{% endblock %}
+{% block content %}
+<section class="archive-page container">
+    <header class="archive-heading"><span class="archive-kicker"><i></i> انجمن اسلامی دانشگاه خوارزمی</span><h1>آرشیو ماهنامه</h1><p>شماره‌ها را مرور کنید و مستقیم سراغ نوشتهٔ دلخواه بروید.</p></header>
+    {% if journals %}
+    <div class="issue-grid">
+        {% for journal in journals %}
+        <article class="issue-card">
+            <a class="issue-cover" href="{{ url_for('show_journal', id=journal.id) }}" aria-label="باز کردن شماره {{ journal.number_journal }}، {{ journal.name_journal }}">
+                <picture><source type="image/webp" srcset="{{ url_for('find_cover', id=journal.id, size=160) }} 160w, {{ url_for('find_cover', id=journal.id, size=320) }} 320w, {{ url_for('find_cover', id=journal.id, size=640) }} 640w" sizes="(max-width:520px) 34vw, 180px"><img src="{{ url_for('find_cover', id=journal.id, size=320) }}" alt="جلد {{ journal.name_journal }}" width="180" height="240" loading="lazy" decoding="async"></picture>
+                <span class="cover-cta">خواندن شماره <b aria-hidden="true">←</b></span>
+            </a>
+            <div class="issue-details">
+                <div class="issue-badge">شماره {{ journal.number_journal }}</div>
+                <h2>{{ journal.name_journal }}</h2>
+                <p class="issue-count">{{ journal.texts|length }} نوشته</p>
+                {% if journal.texts %}
+                <div class="issue-headlines"><h3>عناوین این شماره</h3><ul>
+                    {% for text in journal.texts[:4] %}<li><a href="{{ url_for('show_journal', id=journal.id, article_id=text.id) }}"><span>{{ text.subject_text or 'بدون عنوان' }}</span><b aria-hidden="true">←</b></a></li>{% endfor %}
+                </ul>{% if journal.texts|length > 4 %}<span class="issue-more">و {{ journal.texts|length - 4 }} نوشتهٔ دیگر…</span>{% endif %}</div>
+                {% else %}<p class="issue-empty-note">نوشته‌ای برای این شماره ثبت نشده است.</p>{% endif %}
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}<div class="archive-empty"><span aria-hidden="true">✳</span><h2>هنوز شماره‌ای در آرشیو نیست</h2><p>شماره‌های منتشرشده به‌زودی اینجا قرار می‌گیرند.</p></div>{% endif %}
+</section>
+{% endblock %}

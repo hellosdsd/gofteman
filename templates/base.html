@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#fbf9f2">
+    <title>{% block title %}نشریه انجمن اسلامی دانشگاه خوارزمی{% endblock %}</title>
+    <meta property="og:title" content="نشریه انجمن اسلامی دانشگاه خوارزمی">
+    <meta property="og:description" content="ماهنامه انجمن اسلامی دانشگاه خوارزمی؛ نوشته‌ها و روایت‌های دانشجویی.">
+    <meta property="og:image" content="{{ url_for('static', filename='images/main_logo.png', _external=True) }}">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css', v='gofteman-ui-20261214-6') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ui-refresh.css', v='gofteman-ui-20261214-6') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="{% if request.endpoint == 'index_page' %}page-home{% elif request.endpoint in ['show_journal', 'article_compat', 'magazine_by_number'] %}page-reader{% endif %}">
+    <header class="site-header">
+        <a class="site-header__brand" href="{{ url_for('index_page') }}" aria-label="صفحه اصلی نشریه انجمن اسلامی">
+            <picture>
+                <source type="image/webp"
+                        srcset="{{ url_for('static', filename='images/main_logo-128.webp') }} 128w,
+                                {{ url_for('static', filename='images/main_logo-256.webp') }} 256w,
+                                {{ url_for('static', filename='images/main_logo-512.webp') }} 512w"
+                        sizes="(max-width: 444px) 140px, (max-width: 622px) 26vw, 190px">
+                <img class="site-header__logo" src="{{ url_for('static', filename='images/main_logo.png') }}"
+                     width="220" height="100" alt="لوگوی ماهنامه کوتاه‌نوشت" fetchpriority="high">
+            </picture>
+            <span class="site-header__title">ماهنامه انجمن اسلامی دانشگاه خوارزمی</span>
+        </a>
+        <picture>
+            <source type="image/webp"
+                    srcset="{{ url_for('static', filename='images/khuisa-64.webp') }} 64w,
+                            {{ url_for('static', filename='images/khuisa-96.webp') }} 96w,
+                            {{ url_for('static', filename='images/khuisa-128.webp') }} 128w,
+                            {{ url_for('static', filename='images/khuisa-192.webp') }} 192w"
+                    sizes="(max-width: 450px) 68px, (max-width: 600px) 12vw, 78px">
+            <img class="site-header__crest" src="{{ url_for('static', filename='images/khuisa.png') }}"
+                 width="72" height="68" decoding="async" alt="نشان دانشگاه خوارزمی">
+        </picture>
+    </header>
+
+    <nav class="site-nav" data-nav aria-label="ناوبری اصلی">
+        <ul class="site-nav__list">
+            <li><a href="{{ url_for('index_page') }}" {% if request.endpoint == 'index_page' %}aria-current="page"{% endif %}>صفحه اصلی</a></li>
+            <li><a href="{{ url_for('mahname_page') }}" {% if request.endpoint in ('mahname_page', 'show_journal', 'magazine_by_number', 'article_compat') %}aria-current="page"{% endif %}>ماهنامه</a></li>
+            <li class="site-nav__secondary"><span class="nav-disabled" aria-disabled="true">فعالیت</span></li>
+            <li><span class="nav-disabled" aria-disabled="true">پادکست</span></li>
+            <li class="site-nav__secondary"><span class="nav-disabled" aria-disabled="true">ارسال اثر</span></li>
+            <li class="site-nav__secondary"><span class="nav-disabled" aria-disabled="true">ارتباط با ما</span></li>
+            <li class="site-nav__more-item">
+                <button type="button" class="site-nav__more-button" data-nav-more-toggle aria-expanded="false" aria-controls="site-nav-more-dropdown">بیشتر</button>
+                <ul class="site-nav__dropdown" id="site-nav-more-dropdown" data-nav-dropdown hidden>
+                    <li><span class="nav-disabled" aria-disabled="true">فعالیت</span></li>
+                    <li><span class="nav-disabled" aria-disabled="true">ارسال اثر</span></li>
+                    <li><span class="nav-disabled" aria-disabled="true">ارتباط با ما</span></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <main id="main-content">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}<ul class="flash-messages" role="status">{% for message in messages %}<li>{{ message }}</li>{% endfor %}</ul>{% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <span class="footer-mark" aria-hidden="true"></span>
+        <p>تمامی حقوق برای نشریه انجمن اسلامی دانشگاه خوارزمی محفوظ است.</p>
+    </footer>
+    <script src="{{ url_for('static', filename='js/header.js', v='gofteman-ui-20261214-6') }}" defer></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

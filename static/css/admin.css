@@ -1,0 +1,219 @@
+/* Compact, touch-friendly styles for the simple administration pages. */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 320px;
+    margin: 0;
+    padding: clamp(16px, 4vw, 40px);
+    background: #f7f9fb;
+    color: #1f2937;
+    font-family: Inter, Tahoma, "B Yekan", Arial, sans-serif;
+    line-height: 1.7;
+}
+
+.admin-page {
+    width: min(920px, 100%);
+    margin: 0 auto;
+}
+
+h1,
+h2 {
+    margin: 0 0 18px;
+    color: #1f2937;
+    line-height: 1.4;
+    font-size: clamp(1.45rem, 5vw, 2rem);
+}
+
+h2 {
+    font-size: clamp(1.2rem, 4vw, 1.55rem);
+}
+
+a {
+    color: #795d00;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+a:hover {
+    color: #b58900;
+}
+
+.admin-list {
+    display: grid;
+    gap: 14px;
+    width: 100%;
+    padding: 0;
+    list-style: none;
+}
+
+.admin-item {
+    min-width: 0;
+    padding: clamp(14px, 3vw, 20px);
+    background: #fff;
+    border: 1px solid rgba(30, 41, 59, 0.08);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(16, 24, 40, 0.05);
+    overflow-wrap: anywhere;
+}
+
+.admin-item-title {
+    font-weight: 700;
+}
+
+.admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.admin-actions a,
+.admin-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 13px;
+    border: 1px solid #e2c044;
+    border-radius: 8px;
+    background: #fff8d6;
+    color: #333;
+    text-align: center;
+}
+
+.admin-primary {
+    margin-top: 18px;
+    padding-inline: 18px;
+    border-color: #333;
+    background: #333;
+    color: #fff;
+}
+
+.admin-primary:hover {
+    background: #111;
+    color: #fff;
+}
+
+.admin-item p {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+form {
+    display: grid;
+    gap: 14px;
+    width: min(560px, 100%);
+    margin: 18px 0 0;
+    padding: clamp(16px, 4vw, 24px);
+    background: #fff;
+    border: 1px solid rgba(30, 41, 59, 0.08);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(16, 24, 40, 0.06);
+}
+
+form label {
+    display: grid;
+    gap: 6px;
+    font-weight: 600;
+}
+
+form input[type="text"],
+form input[type="number"],
+form input[type="file"],
+form textarea {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #fff;
+    color: #1f2937;
+    font: inherit;
+    font-weight: 400;
+}
+
+form input[type="file"] {
+    padding: 8px;
+}
+
+form textarea {
+    min-height: 220px;
+    resize: vertical;
+    line-height: 1.8;
+}
+
+form input[type="submit"] {
+    width: fit-content;
+    min-width: 124px;
+    min-height: 46px;
+    padding: 9px 18px;
+    border: 0;
+    border-radius: 8px;
+    background: #333;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+form input[type="submit"]:hover {
+    background: #111;
+}
+
+/* Flash messages (ported from version 5's admin pages). */
+.flash-messages {
+    display: grid;
+    gap: 8px;
+    padding: 0;
+    margin: 0 0 16px;
+    list-style: none;
+}
+
+.flash-messages li {
+    padding: 10px 14px;
+    border: 1px solid #e2c044;
+    border-radius: 8px;
+    background: #fff8d6;
+    color: #333;
+}
+
+/* Delete/logout actions rendered as POST forms instead of GET links. */
+form.inline-form {
+    display: inline;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+}
+
+form.inline-form button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 13px;
+    border: 1px solid #e2c044;
+    border-radius: 8px;
+    background: #fff8d6;
+    color: #333;
+    font: inherit;
+    cursor: pointer;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 16px 12px;
+    }
+
+    .admin-actions a {
+        flex: 1 1 100%;
+    }
+
+    form input[type="submit"] {
+        width: 100%;
+    }
+}

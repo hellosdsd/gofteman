@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local admin credentials, logs, and generated uploads
+/instance/admin.json
+/instance/secret_key
+/instance/uploads/
+/logs/*.log

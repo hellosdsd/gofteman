@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صفحه ادمین</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+    <main class="admin-page">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <ul class="flash-messages">
+                    {% for message in messages %}<li>{{ message }}</li>{% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+        <h1>صفحه ادمین</h1>
+        <ul class="admin-list">
+            <li class="admin-item">
+                <a class="admin-primary" href="{{ url_for('admin_show_journal') }}">صفحه مشاهده نشریات</a>
+            </li>
+            <li class="admin-item">
+                <a class="admin-primary" href="{{ url_for('show_important_texts') }}">صفحه نمایش متن‌های مهم</a>
+            </li>
+            <li class="admin-item">
+                <a class="admin-primary" href="{{ url_for('admin_logout') }}">خروج از ادمین</a>
+            </li>
+        </ul>
+    </main>
+</body>
+</html>

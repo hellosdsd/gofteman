@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متن‌های مهم</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+    <main class="admin-page">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <ul class="flash-messages">
+                    {% for message in messages %}<li>{{ message }}</li>{% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+
+        <h1>📌 متن‌های مهم</h1>
+        <p>این متن‌ها روی صفحه اصلی، در بخش جمله‌های منتخب، نمایش داده می‌شوند. تعداد: {{ important_texts|length }}</p>
+
+        <h2>افزودن متن جدید</h2>
+        <form method="post" action="{{ url_for('add_change_important_text') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <label for="new-small-text">متن
+                <textarea id="new-small-text" name="small_text" required></textarea>
+            </label>
+            <label for="new-journal-id">نشریه
+                <select id="new-journal-id" name="journal_id" required>
+                    {% for journal in journals %}
+                        <option value="{{ journal.id }}">{{ journal.name_journal }} — شماره {{ journal.number_journal }}</option>
+                    {% else %}
+                        <option value="" disabled>هنوز نشریه‌ای ثبت نشده است</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <input type="submit" value="اضافه کردن">
+        </form>
+
+        <h2>متن‌های موجود</h2>
+        <ul class="admin-list">
+            {% for text in important_texts %}
+                <li class="admin-item">
+                    <div class="admin-item-title">#{{ text.id }} — نشریه: {{ text.journal.name_journal if text.journal else text.journal_id }}</div>
+                    <form method="post" action="{{ url_for('add_change_important_text') }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="id" value="{{ text.id }}">
+                        <label>متن
+                            <textarea name="small_text" required>{{ text.small_text }}</textarea>
+                        </label>
+                        <label>نشریه
+                            <select name="journal_id" required>
+                                {% for journal in journals %}
+                                    <option value="{{ journal.id }}" {% if journal.id == text.journal_id %}selected{% endif %}>{{ journal.name_journal }} — شماره {{ journal.number_journal }}</option>
+                                {% endfor %}
+                            </select>
+                        </label>
+                        <input type="submit" value="تغییر دادن">
+                    </form>
+                    <div class="admin-actions">
+                        <form class="inline-form" method="post" action="{{ url_for('admin_delete_important_text', id=text.id) }}">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                            <button type="submit">حذف این متن</button>
+                        </form>
+                    </div>
+                </li>
+            {% else %}
+                <li class="admin-item">هیچ متن مهمی وجود ندارد.</li>
+            {% endfor %}
+        </ul>
+
+        <a class="admin-primary" href="{{ url_for('admin_page') }}">بازگشت به صفحه ادمین</a>
+    </main>
+</body>
+</html>

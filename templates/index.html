@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}صفحه اصلی - نشریه انجمن اسلامی{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/index.css', v='gofteman-ui-20261214-6') }}">{% endblock %}
+{% block content %}
+<section class="home-page container">
+    <div class="latest-wrap">
+        {% if latest_journal %}
+        <a class="latest-card" href="{{ url_for('show_journal', id=latest_journal.id) }}" aria-label="باز کردن مستقیم شماره {{ latest_journal.number_journal }}، {{ latest_journal.name_journal }}">
+            <picture class="latest-cover-wrap">
+                <source type="image/webp" srcset="{{ url_for('find_cover', id=latest_journal.id, size=160) }} 160w, {{ url_for('find_cover', id=latest_journal.id, size=320) }} 320w, {{ url_for('find_cover', id=latest_journal.id, size=640) }} 640w" sizes="(max-width:600px) 76px, 112px">
+                <img class="latest-cover" src="{{ url_for('find_cover', id=latest_journal.id, size=320) }}" alt="جلد شماره {{ latest_journal.number_journal }}: {{ latest_journal.name_journal }}" width="112" height="148" fetchpriority="high">
+            </picture>
+            <span class="latest-copy">
+                <span class="latest-eyebrow"><i aria-hidden="true"></i> تازه‌ترین شماره · {{ latest_journal.number_journal }}</span>
+                <span class="latest-title">ماهنامهٔ <strong>{{ latest_journal.name_journal }}</strong> منتشر شد</span>
+                <span class="latest-sub">برای خواندن مستقیم این شماره انتخاب کنید</span>
+                <span class="latest-action">مطالعهٔ شماره <span aria-hidden="true">←</span></span>
+            </span>
+            <span class="latest-decoration" aria-hidden="true">{{ latest_journal.number_journal }}</span>
+        </a>
+        {% else %}
+        <div class="latest-card latest-empty"><span class="latest-empty-mark" aria-hidden="true">ک</span><span><strong>هنوز شماره‌ای منتشر نشده است</strong><small>شماره‌های تازه در همین‌جا نمایش داده می‌شوند.</small></span></div>
+        {% endif %}
+    </div>
+
+    <section class="highlights" aria-labelledby="highlights-title">
+        <div class="highlights-heading">
+            <span class="section-kicker"><i aria-hidden="true"></i> کوتاه‌نوشت · انجمن اسلامی دانشگاه خوارزمی</span>
+            <div class="highlights-title-row">
+                <div><h1 id="highlights-title">{% if important_texts %}جمله‌های منتخب{% else %}گزیده‌هایی از نوشته‌ها{% endif %}</h1><p>برگزیده‌ای از نوشته‌های ماهنامه</p></div>
+                <a class="archive-shortcut" href="{{ url_for('mahname_page') }}">آرشیو شماره‌ها <span aria-hidden="true">←</span></a>
+            </div>
+        </div>
+        {% if important_texts or fallback_articles %}
+        <div class="carousel" data-carousel role="region" aria-label="گزیده‌های ماهنامه" aria-roledescription="کاروسل">
+            <button class="carousel-arrow carousel-prev" type="button" data-carousel-prev aria-label="موارد قبلی">→</button>
+            <div class="carousel-window" data-carousel-window>
+                <div class="carousel-track" data-carousel-track aria-live="off">
+                    {% if important_texts %}
+                    {% for quote in important_texts %}
+                    {% set target_text = quote.text or (quote.journal.texts[0] if quote.journal and quote.journal.texts else none) %}
+                    {% if quote.journal %}
+                        {% if target_text %}{% set quote_url = url_for('show_journal', id=quote.journal_id, article_id=target_text.id) %}
+                        {% else %}{% set quote_url = url_for('show_journal', id=quote.journal_id) %}{% endif %}
+                    {% else %}{% set quote_url = url_for('mahname_page') %}{% endif %}
+                    <a class="quote-card" href="{{ quote_url }}" role="group" aria-roledescription="اسلاید">
+                        <span class="quote-ornament" aria-hidden="true">«</span>
+                        <span class="quote-copy">{{ quote.small_text }}</span>
+                        <span class="quote-meta">{% if quote.journal %}{{ quote.journal.name_journal }} · شماره {{ quote.journal.number_journal }}{% else %}از آرشیو ماهنامه{% endif %}</span>
+                        <span class="quote-action">خواندن نوشته <b aria-hidden="true">←</b></span>
+                    </a>
+                    {% endfor %}
+                    {% else %}
+                    {% for article in fallback_articles %}
+                    <a class="quote-card" href="{{ url_for('show_journal', id=article.journal_id, article_id=article.id) }}" role="group" aria-roledescription="اسلاید">
+                        <span class="quote-ornament" aria-hidden="true">«</span>
+                        <span class="quote-copy">{{ (article.main_text or article.subject_text or 'نوشته‌ای از ماهنامه')|striptags|truncate(180, true, '…') }}</span>
+                        <span class="quote-meta">{{ article.subject_text or 'بدون عنوان' }}{% if article.writer_text %} · {{ article.writer_text }}{% endif %}{% if article.journal %} · شماره {{ article.journal.number_journal }}{% endif %}</span>
+                        <span class="quote-action">خواندن نوشته <b aria-hidden="true">←</b></span>
+                    </a>
+                    {% endfor %}
+                    {% endif %}
+                </div>
+            </div>
+            <button class="carousel-arrow carousel-next" type="button" data-carousel-next aria-label="موارد بعدی">←</button>
+            <div class="carousel-dots" data-carousel-dots role="group" aria-label="انتخاب اسلاید"></div>
+        </div>
+        {% else %}
+        <div class="highlights-empty">
+            <span class="empty-symbol" aria-hidden="true">✳</span>
+            <div><strong>هنوز جملهٔ منتخبی ثبت نشده است</strong><p>برای خواندن شماره‌های منتشرشده، آرشیو ماهنامه را ببینید.</p></div>
+            <a href="{{ url_for('mahname_page') }}">رفتن به آرشیو <span aria-hidden="true">←</span></a>
+        </div>
+        {% endif %}
+    </section>
+</section>
+{% endblock %}
+{% block extra_js %}<script src="{{ url_for('static', filename='js/index.js', v='gofteman-ui-20261214-6') }}" defer></script>{% endblock %}

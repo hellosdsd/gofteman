@@ -1,0 +1,4 @@
+Flask
+Flask-SQLAlchemy
+Flask-WTF
+Pillow>=10.0.0

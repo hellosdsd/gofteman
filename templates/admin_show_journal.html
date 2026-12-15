@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نمایش نشریات</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+    <main class="admin-page">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <ul class="flash-messages">
+                    {% for message in messages %}<li>{{ message }}</li>{% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+        <h1>نمایش نشریات</h1>
+
+        <ul class="admin-list">
+            {% for journal in journals %}
+                <li class="admin-item">
+                    <div class="admin-item-title">{{ journal.name_journal }} — شماره {{ journal.number_journal }}</div>
+                    <div class="admin-actions">
+                        <a href="{{ url_for('admin_eddit_journal', id=journal.id) }}">تغییر مشخصات این نشریه</a>
+                        <a href="{{ url_for('admin_show_texts', id=journal.id) }}">مشاهده و تغییر متون این نشریه</a>
+                        <form class="inline-form" method="post" action="{{ url_for('admin_delete_journal', id=journal.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit">حذف نشریه</button></form>
+                    </div>
+                </li>
+            {% else %}
+                <li class="admin-item">هنوز نشریه‌ای ثبت نشده است.</li>
+            {% endfor %}
+        </ul>
+
+        <a class="admin-primary" href="{{ url_for('add_journal') }}">اضافه کردن نشریه جدید</a>
+    </main>
+</body>
+</html>

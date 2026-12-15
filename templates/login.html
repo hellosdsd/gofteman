@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورود ادمین</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+    <main class="admin-page">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <ul class="flash-messages">
+                    {% for message in messages %}<li>{{ message }}</li>{% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+
+        <h1>وارد شدن ادمین</h1>
+
+        <form method="post" action="{{ url_for('admin_login', next=request.args.get('next', '')) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <label for="admin-username">نام کاربری
+                <input id="admin-username" type="text" name="username" autocomplete="username" required>
+            </label>
+            <label for="admin-password">رمز عبور
+                <input id="admin-password" type="password" name="auth_code" autocomplete="current-password" required>
+            </label>
+            <input type="submit" value="ورود">
+        </form>
+    </main>
+</body>
+</html>

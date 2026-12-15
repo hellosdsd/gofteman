@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if journal %}تغییر نشریه{% else %}اضافه کردن نشریه{% endif %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+    <main class="admin-page">
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <ul class="flash-messages">
+                    {% for message in messages %}<li>{{ message }}</li>{% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+        {% if journal %}
+            <h1>تغییر نشریه</h1>
+            <form enctype="multipart/form-data" method="post" action="{{ url_for('admin_eddit_journal', id=journal.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <label for="journal-cover">تصویر جلد (اختیاری)
+                    <input id="journal-cover" type="file" name="file" accept="image/*">
+                </label>
+                <label for="journal-name">نام نشریه
+                    <input id="journal-name" type="text" name="name" value="{{ journal.name_journal }}" required>
+                </label>
+                <label for="journal-number">شماره نشریه
+                    <input id="journal-number" type="number" name="number" value="{{ journal.number_journal }}" step="1" required>
+                </label>
+                <input type="submit" value="تغییر">
+            </form>
+        {% else %}
+            <h1>اضافه کردن نشریه</h1>
+            <form enctype="multipart/form-data" method="post" action="{{ url_for('add_journal') }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <label for="journal-cover">تصویر جلد (اختیاری)
+                    <input id="journal-cover" type="file" name="file" accept="image/*">
+                </label>
+                <label for="journal-name">نام نشریه
+                    <input id="journal-name" type="text" name="name" placeholder="نام نشریه" required>
+                </label>
+                <label for="journal-number">شماره نشریه
+                    <input id="journal-number" type="number" name="number" placeholder="شماره نشریه" step="1" required>
+                </label>
+                <input type="submit" value="نوشتن">
+            </form>
+        {% endif %}
+    </main>
+</body>
+</html>
